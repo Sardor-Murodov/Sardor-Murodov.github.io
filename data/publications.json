@@ -20,7 +20,8 @@
         {
           "family": "Murodov",
           "given": "Sardor",
-          "self": true
+          "self": true,
+          "corresponding": true
         },
         {
           "family": "Erkinboyeva",
@@ -70,7 +71,8 @@
         "DFT",
         "HOMO–LUMO gap"
       ],
-      "summary": "2-Amino-6-hydroxybenzothiazole was prepared by demethylation of its methoxy precursor and crystallized from DMF/acetone. The nearly planar molecules form hydrogen-bonded chains supported by weaker N–H···π contacts. Hirshfeld surface analysis shows that contacts involving hydrogen dominate, and DFT calculations give a HOMO–LUMO gap of about 5.09 eV."
+      "summary": "2-Amino-6-hydroxybenzothiazole was prepared by demethylation of its methoxy precursor and crystallized from DMF/acetone. The nearly planar molecules form hydrogen-bonded chains supported by weaker N–H···π contacts. Hirshfeld surface analysis shows that contacts involving hydrogen dominate, and DFT calculations give a HOMO–LUMO gap of about 5.09 eV.",
+      "corresponding": true
     },
     {
       "id": "s2056989026009163",
@@ -90,7 +92,8 @@
         {
           "family": "Murodov",
           "given": "Sardor",
-          "self": true
+          "self": true,
+          "corresponding": true
         },
         {
           "family": "Erkinboyeva",
@@ -144,7 +147,8 @@
         "void analysis",
         "DFT"
       ],
-      "summary": "Each zinc(II) atom is tetrahedrally coordinated by two nitrogen atoms of 2-amino-6-fluoro-1,3-benzothiazole ligands and two oxygen atoms of acetate groups. Hydrogen bonds link the molecules into chains, which weaker interactions join into a three-dimensional framework. H···H contacts make the largest contribution to the Hirshfeld surface, and void analysis indicates efficient packing."
+      "summary": "Each zinc(II) atom is tetrahedrally coordinated by two nitrogen atoms of 2-amino-6-fluoro-1,3-benzothiazole ligands and two oxygen atoms of acetate groups. Hydrogen bonds link the molecules into chains, which weaker interactions join into a three-dimensional framework. H···H contacts make the largest contribution to the Hirshfeld surface, and void analysis indicates efficient packing.",
+      "corresponding": true
     },
     {
       "id": "2026-universum-145-tgdsc",
@@ -163,7 +167,8 @@
         {
           "family": "Murodov",
           "given": "S. S.",
-          "self": true
+          "self": true,
+          "corresponding": true
         },
         {
           "family": "Radzhabov",
@@ -201,7 +206,8 @@
         "β-diketone",
         "cerium(III)",
         "samarium(III)"
-      ]
+      ],
+      "corresponding": true
     },
     {
       "id": "2026-universum-141-dft",
@@ -224,7 +230,8 @@
         {
           "family": "Murodov",
           "given": "S. S.",
-          "self": true
+          "self": true,
+          "corresponding": true
         },
         {
           "family": "Daminova",
@@ -250,7 +257,8 @@
         "3d metals",
         "2-benzylbenzimidazole",
         "electronic structure"
-      ]
+      ],
+      "corresponding": true
     },
     {
       "id": "2026-universum-140-ir",
@@ -269,7 +277,8 @@
         {
           "family": "Murodov",
           "given": "S. S.",
-          "self": true
+          "self": true,
+          "corresponding": true
         },
         {
           "family": "Kadirova",
@@ -298,7 +307,8 @@
         "3d metals",
         "2-amino-1-methylbenzimidazole",
         "coordination compounds"
-      ]
+      ],
+      "corresponding": true
     },
     {
       "id": "s2056989025011211",
@@ -526,7 +536,8 @@
         {
           "family": "Murodov",
           "given": "Sardor",
-          "self": true
+          "self": true,
+          "corresponding": true
         },
         {
           "family": "Ziyatov",
@@ -572,7 +583,76 @@
         "cobalt(II)",
         "benzimidazole",
         "preprint"
-      ]
+      ],
+      "corresponding": true
+    },
+    {
+      "id": "2026-chemrevlett-la",
+      "type": "journal-article",
+      "scope": "international",
+      "title": "Sorption of lanthanum ions by modified β-diketone sorbents based on PAD and activated carbon",
+      "authors": [
+        {
+          "family": "Abdurashidov",
+          "given": "Jaloliddin"
+        },
+        {
+          "family": "Ruzieva",
+          "given": "Bakhtigul"
+        },
+        {
+          "family": "Murodov",
+          "given": "Sardor",
+          "self": true,
+          "corresponding": true
+        },
+        {
+          "family": "Ziyatov",
+          "given": "Daminbek"
+        },
+        {
+          "family": "Rajabov",
+          "given": "Sarvar"
+        },
+        {
+          "family": "Kamarov",
+          "given": "Maksim"
+        },
+        {
+          "family": "Romanovski",
+          "given": "Valentin"
+        },
+        {
+          "family": "Kadirova",
+          "given": "Zukhra"
+        },
+        {
+          "family": "Daminova",
+          "given": "Shakhlo"
+        }
+      ],
+      "journal": "Chemical Review and Letters",
+      "journalShort": "Chem. Rev. Lett.",
+      "publisher": "Eurasian Science Society (ESS)",
+      "year": 2026,
+      "volume": "10",
+      "issue": "1",
+      "pages": "231–250",
+      "elements": [
+        "La"
+      ],
+      "tags": [
+        "sorption",
+        "lanthanides"
+      ],
+      "keywords": [
+        "lanthanum(III)",
+        "sorption",
+        "β-diketone",
+        "activated carbon",
+        "PAD sorbent"
+      ],
+      "corresponding": true
     },
     {
       "id": "s2056989025010266",
@@ -587,7 +667,8 @@
         {
           "family": "Murodov",
           "given": "Sardor",
-          "self": true
+          "self": true,
+          "corresponding": true
         },
         {
           "family": "Turgunov",
@@ -640,7 +721,8 @@
         "β-diketonate",
         "benzimidazolium"
       ],
-      "summary": "The salt pairs a 2-amino-1-methylbenzimidazolium cation with a cerium(III) complex anion bearing four trifluoro-thiazolyl β-diketonate ligands. The asymmetric unit contains two cation–anion pairs connected by N–H···O hydrogen bonds. Each Ce³⁺ ion is eight-coordinate, in a nearly square-antiprismatic environment formed by the four O,O′-chelating ligands."
+      "summary": "The salt pairs a 2-amino-1-methylbenzimidazolium cation with a cerium(III) complex anion bearing four trifluoro-thiazolyl β-diketonate ligands. The asymmetric unit contains two cation–anion pairs connected by N–H···O hydrogen bonds. Each Ce³⁺ ion is eight-coordinate, in a nearly square-antiprismatic environment formed by the four O,O′-chelating ligands.",
+      "corresponding": true
     },
     {
       "id": "s2056989025008011",

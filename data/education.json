@@ -1,0 +1,111 @@
+{
+  "timeline": [
+    {
+      "id": "kyushu-satreps",
+      "kind": "research",
+      "start": "2026-10",
+      "end": "2027-03",
+      "institution": "Kyushu University",
+      "place": {
+        "en": "Fukuoka, Japan",
+        "ru": "Фукуока, Япония",
+        "uz": "Fukuoka, Yaponiya"
+      },
+      "title": {
+        "en": "SATREPS/JICA Research Student",
+        "ru": "Стажёр-исследователь SATREPS/JICA",
+        "uz": "SATREPS/JICA tadqiqotchi-stajyori"
+      },
+      "description": {
+        "en": "Research on blue hydrogen production by pyrolysis, hydrogen purification and CO₂ capture.",
+        "ru": "Исследования получения «голубого» водорода пиролизом, очистки водорода и улавливания CO₂.",
+        "uz": "Piroliz orqali «ko‘k» vodorod olish, vodorodni tozalash va CO₂ ni ushlash bo‘yicha tadqiqotlar."
+      },
+      "logo": null
+    },
+    {
+      "id": "nuuz-msc",
+      "kind": "education",
+      "start": "2025-09",
+      "end": "2026-06",
+      "institution": "National University of Uzbekistan named after Mirzo Ulugbek",
+      "place": {
+        "en": "Tashkent, Uzbekistan",
+        "ru": "Ташкент, Узбекистан",
+        "uz": "Toshkent, O‘zbekiston"
+      },
+      "title": {
+        "en": "Master’s studies, Inorganic Chemistry",
+        "ru": "Магистратура, неорганическая химия",
+        "uz": "Magistratura, noorganik kimyo"
+      },
+      "description": {
+        "en": "Research on rare-earth sorption using functionalized solid matrices.",
+        "ru": "Исследование сорбции редкоземельных элементов функционализированными твёрдыми матрицами.",
+        "uz": "Funksionallashtirilgan qattiq matritsalar yordamida noyob yer elementlari sorbsiyasini tadqiq etish."
+      },
+      "logo": null
+    },
+    {
+      "id": "nuuz-bsc",
+      "kind": "education",
+      "start": "2021-09",
+      "end": "2025-06",
+      "institution": "National University of Uzbekistan named after Mirzo Ulugbek",
+      "place": {
+        "en": "Tashkent, Uzbekistan",
+        "ru": "Ташкент, Узбекистан",
+        "uz": "Toshkent, O‘zbekiston"
+      },
+      "title": {
+        "en": "Bachelor’s degree, Chemistry",
+        "ru": "Бакалавриат, химия",
+        "uz": "Bakalavriat, kimyo"
+      },
+      "description": {
+        "en": "GPA 4.89. Thesis on transition-metal coordination compounds with β-diketonide derivatives.",
+        "ru": "Средний балл 4,89. Выпускная работа о координационных соединениях переходных металлов с производными β-дикетонатов.",
+        "uz": "O‘rtacha ball 4,89. Bitiruv ishi β-diketonat hosilalari bilan o‘tish metallarining koordinatsion birikmalari haqida."
+      },
+      "logo": null
+    },
+    {
+      "id": "ujicy-lab",
+      "kind": "position",
+      "start": "2023-09",
+      "end": "2026-09",
+      "institution": "Uzbekistan–Japan Innovation Centre of Youth",
+      "place": {
+        "en": "Tashkent, Uzbekistan",
+        "ru": "Ташкент, Узбекистан",
+        "uz": "Toshkent, O‘zbekiston"
+      },
+      "title": {
+        "en": "Junior Researcher",
+        "ru": "Младший научный сотрудник",
+        "uz": "Kichik ilmiy xodim"
+      },
+      "description": {
+        "en": "Chemistry and Petrochemistry department. Synthesis and characterization of transition-metal and lanthanide coordination compounds; collection and interpretation of single-crystal X-ray diffraction and spectroscopic data; rare-earth uptake by ligand-impregnated sorbents.",
+        "ru": "Отдел химии и нефтехимии. Синтез и характеризация координационных соединений переходных металлов и лантаноидов; сбор и интерпретация монокристальных рентгеновских и спектроскопических данных; поглощение редкоземельных элементов сорбентами, импрегнированными лигандами.",
+        "uz": "Kimyo va neft-kimyo bo‘limi. O‘tish metallari va lantanoidlarning koordinatsion birikmalarini sintez qilish va tavsiflash; monokristall rentgen va spektroskopik ma’lumotlarni yig‘ish va talqin qilish; ligand shimdirilgan sorbentlar bilan noyob yer elementlarini yutish."
+      },
+      "logo": null
+    },
+    {
+      "id": "ulugbek-scholarship",
+      "kind": "award",
+      "start": "2024",
+      "end": "2025",
+      "institution": "Republic of Uzbekistan",
+      "place": null,
+      "title": {
+        "en": "Mirzo Ulugbek State Scholarship",
+        "ru": "Государственная стипендия имени Мирзо Улугбека",
+        "uz": "Mirzo Ulug‘bek nomidagi davlat stipendiyasi"
+      },
+      "description": null,
+      "logo": null
+    }
+  ]
+}

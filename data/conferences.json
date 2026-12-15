@@ -1,0 +1,109 @@
+{
+  "items": [
+    {
+      "id": "2024-scc-xx-ni",
+      "conference": "XX International Conference “Spectroscopy of Coordination Compounds”",
+      "presentationTitle": "Crystal and molecular structure of the heteroligand complex compound of Ni(II)",
+      "date": "2024-09-29",
+      "authors": "Murodov S.S., Siddikova K.T., Kadirova Z.Ch., Daminova Sh.Sh.",
+      "location": {
+        "en": "Tuapse, Russia",
+        "ru": "Туапсе, Россия",
+        "uz": "Tuapse, Rossiya"
+      },
+      "source": "CV"
+    },
+    {
+      "id": "2024-scc-xx-zn",
+      "conference": "XX International Conference “Spectroscopy of Coordination Compounds”",
+      "presentationTitle": "IR spectroscopic study of pyridylazonaphthol zinc acetate complex",
+      "date": "2024-09-29",
+      "authors": "Abdullaeva G.A., Murodov S.S., Daminova Sh.Sh.",
+      "location": {
+        "en": "Tuapse, Russia",
+        "ru": "Туапсе, Россия",
+        "uz": "Tuapse, Rossiya"
+      },
+      "source": "CV"
+    },
+    {
+      "id": "2023-e4-thermal",
+      "conference": "International Conference on Energy–Earth–Environment–Engineering",
+      "presentationTitle": "Thermal study of the complex compound of cobalt(II) acetylacetonate with 2-aminobenzimidazole derivatives",
+      "date": "2023",
+      "authors": "Murodov S.S., Siddiqova Q.T., Kadirova Z.Ch., Daminova Sh.Sh.",
+      "pages": "p. 108",
+      "source": "CV"
+    },
+    {
+      "id": "2023-e4-cobalt",
+      "conference": "International Conference on Energy–Earth–Environment–Engineering",
+      "presentationTitle": "Complex compound of cobalt(II) acetylacetonate with 2-aminobenzimidazole derivatives",
+      "date": "2023",
+      "authors": "Murodov S.S., Siddiqova Q.T., Kadirova Z.Ch., Daminova Sh.Sh.",
+      "pages": "p. 100",
+      "source": "CV"
+    },
+    {
+      "id": "2023-mineral-ni",
+      "conference": "Current problems in the creation and use of high-tech mineral and oxygen resources in Uzbekistan",
+      "presentationTitle": "Synthesis and structure of a heteroligand complex of nickel(II) with 2,4-pentanedione and 2-amino-1-methylbenzimidazole",
+      "date": "2023",
+      "authors": "Murodov S.S., Siddikova K.T., Ashurov J.M., Daminova Sh.Sh.",
+      "pages": "Section 5, pp. 418–419",
+      "source": "CV"
+    },
+    {
+      "id": "2023-mineral-cd-pb",
+      "conference": "Current problems in the creation and use of high-tech mineral and oxygen resources in Uzbekistan",
+      "presentationTitle": "IR spectroscopic investigation of the complex compound of diphenylthiocarbazone with cadmium and lead acetates",
+      "date": "2023",
+      "authors": "Abdullaeva G.A., Murodov S.S., Daminova Sh.Sh.",
+      "pages": "Section 5, pp. 415–416",
+      "source": "CV"
+    },
+    {
+      "id": "2023-rare-metals-ni",
+      "conference": "Chemistry and technology of rare and rare-earth metals: current status, problems and prospects",
+      "presentationTitle": "Synthesis and study of mixed-ligand complex compounds of Ni(II) based on acetylacetonate",
+      "date": "2023",
+      "authors": "Murodov S.S., Siddikova K.T., Daminova Sh.Sh.",
+      "pages": "Section 2, p. 112",
+      "source": "CV"
+    },
+    {
+      "id": "2022-ccc-lanthanide",
+      "conference": "International Scientific and Practical Conference “Current Problems of the Chemistry of Coordination Compounds”",
+      "presentationTitle": "Study of lanthanide compounds with 2-mercaptobenzothiazole",
+      "date": "2022",
+      "authors": "Siddikova K.T., Murodov S.S., Daminova Sh.Sh.",
+      "pages": "p. 116",
+      "source": "CV"
+    },
+    {
+      "id": "2022-fundamental-ni",
+      "conference": "Fundamental and practical aspects in the development of chemistry research and their prospects",
+      "presentationTitle": "Mixed-ligand nickel(II) complexes with benzothiazole derivatives",
+      "date": "2022",
+      "authors": "Murodov S.S., Daminova Sh.Sh.",
+      "pages": "p. 249",
+      "source": "CV"
+    }
+  ],
+  "template": {
+    "id": "example-id",
+    "conference": "Official conference name",
+    "presentationTitle": "Title of the talk or poster",
+    "presentationType": "oral | poster | invited",
+    "date": "YYYY-MM-DD",
+    "location": {
+      "en": "City, Country",
+      "ru": "Город, страна",
+      "uz": "Shahar, mamlakat"
+    },
+    "organizer": "Organizing institution",
+    "url": "",
+    "certificate": "documents/certificates/file.pdf",
+    "presentation": "documents/presentations/file.pdf"
+  }
+}

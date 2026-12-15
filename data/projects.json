@@ -1,0 +1,108 @@
+{
+  "items": [
+    {
+      "id": "blue-hydrogen",
+      "status": "ongoing",
+      "period": {"start": "2026-10", "end": null},
+      "title": {
+        "en": "Blue hydrogen production, hydrogen purification and CO₂ capture",
+        "ru": "Получение «голубого» водорода, очистка водорода и улавливание CO₂",
+        "uz": "«Ko‘k» vodorod olish, vodorodni tozalash va CO₂ ni ushlash"
+      },
+      "description": {
+        "en": "Research within the SATREPS/JICA programme at Kyushu University on hydrogen production by pyrolysis, hydrogen purification and CO₂ capture.",
+        "ru": "Исследования в рамках программы SATREPS/JICA в Университете Кюсю: получение водорода пиролизом, его очистка и улавливание CO₂.",
+        "uz": "Kyushu universitetida SATREPS/JICA dasturi doirasidagi tadqiqotlar: piroliz orqali vodorod olish, uni tozalash va CO₂ ni ushlash."
+      },
+      "objectives": null,
+      "methods": null,
+      "institution": "Kyushu University",
+      "programme": "SATREPS / JICA",
+      "funding": null,
+      "role": {"en": "Research student", "ru": "Стажёр-исследователь", "uz": "Tadqiqotchi-stajyor"},
+      "elements": [],
+      "relatedPublications": [],
+      "images": [],
+      "documents": []
+    },
+    {
+      "id": "rare-earth-recovery",
+      "status": "ongoing",
+      "period": {"start": "2025", "end": null},
+      "title": {
+        "en": "Rare-earth recovery with ligand-impregnated sorbents",
+        "ru": "Извлечение редкоземельных элементов сорбентами, импрегнированными лигандами",
+        "uz": "Ligand shimdirilgan sorbentlar yordamida noyob yer elementlarini ajratib olish"
+      },
+      "description": {
+        "en": "Solid extractants for La(III), Ce(III) and Sm(III), connected with master’s research on functionalized solid matrices.",
+        "ru": "Твёрдые экстрагенты для La(III), Ce(III) и Sm(III); направление связано с магистерским исследованием функционализированных твёрдых матриц.",
+        "uz": "La(III), Ce(III) va Sm(III) uchun qattiq ekstragentlar; yo‘nalish funksionallashtirilgan qattiq matritsalar bo‘yicha magistrlik tadqiqoti bilan bog‘liq."
+      },
+      "objectives": null,
+      "methods": {
+        "en": ["Ligand impregnation of solid matrices", "Adsorption isotherms and kinetics", "Dynamic column experiments", "Thermal characterization"],
+        "ru": ["Импрегнирование твёрдых матриц лигандами", "Изотермы и кинетика адсорбции", "Динамические колоночные эксперименты", "Термический анализ"],
+        "uz": ["Qattiq matritsalarni ligandlar bilan shimdirish", "Adsorbsiya izotermalari va kinetikasi", "Dinamik kolonka tajribalari", "Termik tahlil"]
+      },
+      "institution": "National University of Uzbekistan named after Mirzo Ulugbek",
+      "programme": null,
+      "funding": null,
+      "role": null,
+      "elements": ["La", "Ce", "Sm"],
+      "relatedPublications": [],
+      "images": [],
+      "documents": []
+    },
+    {
+      "id": "navoi-analysis",
+      "status": "completed",
+      "period": {"start": "2024", "end": "2025"},
+      "title": {
+        "en": "Laboratory analysis for Navoi Mining and Metallurgical Company",
+        "ru": "Лабораторный анализ для Навоийского горно-металлургического комбината",
+        "uz": "Navoiy kon-metallurgiya kombinati uchun laboratoriya tahlili"
+      },
+      "description": {
+        "en": "Laboratory analysis and sample characterization.",
+        "ru": "Лабораторный анализ и характеризация образцов.",
+        "uz": "Laboratoriya tahlili va namunalarni tavsiflash."
+      },
+      "objectives": null,
+      "methods": null,
+      "institution": null,
+      "programme": null,
+      "funding": null,
+      "role": null,
+      "elements": [],
+      "relatedPublications": [],
+      "images": [],
+      "documents": []
+    },
+    {
+      "id": "uzb-ind-2021",
+      "status": "completed",
+      "period": {"start": "2022", "end": "2023"},
+      "title": {
+        "en": "Collaborative projects UZB-Ind-2021-83 and UZB-Ind-2021-91",
+        "ru": "Совместные проекты UZB-Ind-2021-83 и UZB-Ind-2021-91",
+        "uz": "UZB-Ind-2021-83 va UZB-Ind-2021-91 hamkorlik loyihalari"
+      },
+      "description": {
+        "en": "Laboratory support for two collaborative projects: multifunctional properties of sylvanite compounds (UZB-Ind-2021-83) and N₄ macrocycles for clean energy production (UZB-Ind-2021-91).",
+        "ru": "Лабораторное сопровождение двух совместных проектов: многофункциональные свойства соединений сильванита (UZB-Ind-2021-83) и N₄-макроциклы для получения чистой энергии (UZB-Ind-2021-91).",
+        "uz": "Ikki hamkorlik loyihasini laboratoriya jihatdan qo‘llab-quvvatlash: silvanit birikmalarining ko‘p funksiyali xossalari (UZB-Ind-2021-83) va toza energiya olish uchun N₄-makrotsikllar (UZB-Ind-2021-91)."
+      },
+      "objectives": null,
+      "methods": null,
+      "institution": null,
+      "programme": null,
+      "funding": null,
+      "role": {"en": "Laboratory support", "ru": "Лабораторное сопровождение", "uz": "Laboratoriya yordami"},
+      "elements": [],
+      "relatedPublications": [],
+      "images": [],
+      "documents": []
+    }
+  ]
+}

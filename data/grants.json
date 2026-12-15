@@ -1,0 +1,49 @@
+{
+  "awards": [
+    {
+      "id": "mirzo-ulugbek-scholarship",
+      "title": {
+        "en": "Mirzo Ulugbek State Scholarship",
+        "ru": "Государственная стипендия имени Мирзо Улугбека",
+        "uz": "Mirzo Ulug‘bek nomidagi davlat stipendiyasi"
+      },
+      "organization": {
+        "en": "Ministry of Higher Education, Science and Innovation of the Republic of Uzbekistan",
+        "ru": "Министерство высшего образования, науки и инноваций Республики Узбекистан",
+        "uz": "O‘zbekiston Respublikasi Oliy ta’lim, fan va innovatsiyalar vazirligi"
+      },
+      "period": {
+        "start": "2024-09",
+        "end": "2025-08"
+      },
+      "description": {
+        "en": "Award No. 5/8-5.",
+        "ru": "Решение № 5/8-5.",
+        "uz": "№ 5/8-5."
+      },
+      "document": null,
+      "url": "https://nuu.uz/murodov-sardor-sobirjon-ogli/"
+    }
+  ],
+  "grants": [
+    {
+      "id": "jica-satreps-kyushu",
+      "title": {
+        "en": "JICA-SATREPS Research Training at Kyushu University",
+        "ru": "Научная стажировка JICA-SATREPS в Университете Кюсю",
+        "uz": "Kyushu universitetida JICA-SATREPS ilmiy stajirovkasi"
+      },
+      "funder": {
+        "en": "Japan International Cooperation Agency (JICA)",
+        "ru": "Японское агентство международного сотрудничества (JICA)",
+        "uz": "Yaponiya xalqaro hamkorlik agentligi (JICA)"
+      },
+      "period": {
+        "start": "2026-10",
+        "end": "2029-06"
+      },
+      "description": null,
+      "document": null
+    }
+  ]
+}

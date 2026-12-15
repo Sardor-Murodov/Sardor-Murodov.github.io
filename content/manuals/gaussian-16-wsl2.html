@@ -1,0 +1,82 @@
+<h2 id="s1"><span class="h-num">01</span>Как устроена система</h2>
+<p>Windows остаётся основной операционной системой. WSL 2 запускает Ubuntu внутри Windows, и Linux-версия Gaussian 16 работает в Ubuntu, используя процессор, оперативную память и диск компьютера. GaussView 6 в Windows остаётся графическим интерфейсом: в нём готовят входные файлы и смотрят результаты.</p>
+<div class="scroll"><table><thead><tr><th>Компонент</th><th>Где работает</th><th>Зачем нужен</th></tr></thead><tbody>
+<tr><td>GaussView 6</td><td>Windows</td><td>Построение молекулы, настройка задания, просмотр результатов</td></tr>
+<tr><td>Gaussian 16 (Linux)</td><td>Ubuntu в WSL 2</td><td>Вычислительный движок</td></tr>
+<tr><td>Папка проекта</td><td>Файловая система Ubuntu</td><td>Входные файлы, журналы и checkpoint одного задания</td></tr>
+</tbody></table></div>
+<aside>Для работы нужна действующая лицензия Gaussian 16 для Linux. Устанавливай программу по официальной инструкции Gaussian, Inc. (документ g16bin_install.pdf) и не изменяй уже работающую установку Gaussian 09.</aside>
+
+<h2 id="s2"><span class="h-num">02</span>Окружение Gaussian 16 в Ubuntu</h2>
+<p>После установки Gaussian нужно один раз описать окружение: где лежит программа и куда писать временные файлы. Удобно держать эти строки в отдельном файле и подключать его перед расчётами. Пути ниже — пример; замени их на свои.</p>
+<pre><code>mkdir -p ~/gaussian16-scratch
+cat &gt;&gt; ~/.bashrc &lt;&lt;'EOF'
+export g16root="$HOME/gaussian16"
+export GAUSS_SCRDIR="$HOME/gaussian16-scratch"
+source "$g16root/g16/bsd/g16.profile"
+EOF
+source ~/.bashrc
+which g16</code></pre>
+<p>Команда <code>which g16</code> должна показать путь к исполняемому файлу. Временную папку держи внутри Linux, а не на диске Windows: обмен через <code>/mnt/c</code> заметно медленнее.</p>
+<aside>Если на компьютере одновременно установлены Gaussian 09 и Gaussian 16, не смешивай их переменные окружения в одном терминале. Для G16 можно завести отдельный скрипт запуска, который загружает только профиль G16.</aside>
+
+<h2 id="s3"><span class="h-num">03</span>Папка проекта</h2>
+<p>Для каждого вещества и типа задания создавай отдельную папку внутри Ubuntu. Так файлы .chk и .fchk разных расчётов не перезапишут друг друга.</p>
+<pre><code>mkdir -p ~/DFT/Cu-acac
+cd ~/DFT/Cu-acac
+explorer.exe .</code></pre>
+<p>Последняя команда откроет текущую Linux-папку в Проводнике Windows. Туда можно сохранить файл из GaussView или скопировать готовый входной файл. В Linux <code>~</code> означает домашнюю папку, <code>/mnt/c</code> — диск C: Windows.</p>
+
+<h2 id="s4"><span class="h-num">04</span>Подготовка задания в GaussView 6</h2>
+<p>1. Открой молекулу, например из CIF, и выбери <strong>Calculate → Gaussian Calculation Setup</strong>.</p>
+<p>2. Задай метод, базис, заряд, мультиплетность, тип расчёта и ресурсы. В поле checkpoint впиши только имя, например <code>complex.chk</code>, без пути Windows.</p>
+<p>3. Чтобы после расчёта автоматически получить форматированный checkpoint, добавь <code>FormCheck</code> в Additional Keywords.</p>
+<p>4. Нажми <strong>Retain</strong>, затем <strong>File → Save As</strong> и сохрани <code>complex.gjf</code> в папку проекта.</p>
+<aside>Не нажимай Submit в GaussView: локальная настройка может запустить Gaussian 09 вместо Gaussian 16. Запуск выполняется в Ubuntu.</aside>
+
+<h2 id="s5"><span class="h-num">05</span>Запуск и проверка окончания</h2>
+<p>Файл, сохранённый в Windows, может иметь окончания строк CRLF. Сделай копию с окончаниями Linux и запусти расчёт из папки проекта:</p>
+<pre><code>cd ~/DFT/Cu-acac
+sed 's/\r$//' complex.gjf &gt; complex_run.gjf
+g16 &lt; complex_run.gjf &gt; complex.log
+tail -n 10 complex.log</code></pre>
+<p>Файл слева от <code>&lt;</code> — вход, справа от <code>&gt;</code> — журнал. Строка <code>Normal termination</code> означает нормальное завершение задания. Для оптимизации дополнительно проверь сходимость, а для минимума — отсутствие мнимых частот.</p>
+<p>Прогресс длинного расчёта удобно смотреть во втором окне Ubuntu:</p>
+<pre><code>tail -f ~/DFT/Cu-acac/complex.log</code></pre>
+<p>Ctrl+C в окне просмотра закрывает только просмотр; в окне самого расчёта это прервёт задание.</p>
+
+<h2 id="s6"><span class="h-num">06</span>Просмотр результатов в GaussView 6</h2>
+<p>Linux-папки доступны в Проводнике по адресу <code>\\wsl.localhost\</code> → твой дистрибутив → <code>home</code> → имя пользователя → <code>DFT</code>. Можно также выполнить <code>explorer.exe .</code> из нужной папки. В GaussView открой файл через <strong>File → Open</strong>.</p>
+<div class="scroll"><table><thead><tr><th>Что нужно</th><th>Файл и меню</th></tr></thead><tbody>
+<tr><td>Геометрия, энергия, длины связей и углы</td><td><code>.log</code>, Results → Summary</td></tr>
+<tr><td>Колебания, анимации, ИК и Раман</td><td><code>.log</code>, Results → Vibrations (если был Freq)</td></tr>
+<tr><td>УФ–видимый спектр</td><td><code>.log</code>, Results → UV-VIS (если был TD-DFT)</td></tr>
+<tr><td>HOMO, LUMO и другие орбитали</td><td><code>.fchk</code>, Tools → MOs</td></tr>
+<tr><td>MEP и электронная плотность</td><td><code>.fchk</code>, Results → Surfaces/Contours</td></tr>
+</tbody></table></div>
+<p>Двоичный <code>.chk</code> из Linux в Windows открывать не нужно: используй форматированный <code>.fchk</code>. Если <code>FormCheck</code> не был задан, преобразуй checkpoint в Ubuntu:</p>
+<pre><code>formchk complex.chk complex.fchk</code></pre>
+<p>Для построения поверхностей GaussView может требовать утилиты Gaussian, совместимые с версией файла. Если старые утилиты G09 не справляются, нужны лицензионные утилиты Gaussian 16 для Windows.</p>
+
+<h2 id="s7"><span class="h-num">07</span>Полезные команды</h2>
+<div class="scroll"><table><thead><tr><th>Команда</th><th>Назначение</th></tr></thead><tbody>
+<tr><td><code>pwd</code></td><td>Показать текущую папку</td></tr>
+<tr><td><code>ls -lh</code></td><td>Показать файлы с размерами</td></tr>
+<tr><td><code>cd ~/DFT/Cu-acac</code></td><td>Перейти в папку расчёта</td></tr>
+<tr><td><code>explorer.exe .</code></td><td>Открыть текущую папку в Проводнике</td></tr>
+<tr><td><code>nproc</code>, <code>free -h</code></td><td>Узнать число ядер и объём памяти перед заданием %nprocshared и %mem</td></tr>
+<tr><td><code>g16 &lt; job.gjf &gt; job.log</code></td><td>Запустить Gaussian 16</td></tr>
+<tr><td><code>grep -c "Normal termination" job.log</code></td><td>Сосчитать успешно завершённые шаги</td></tr>
+<tr><td><code>formchk job.chk job.fchk</code></td><td>Получить форматированный checkpoint</td></tr>
+</tbody></table></div>
+<aside>GaussView 6 — интерфейс для подготовки и анализа, Gaussian 16 — вычислительный движок. Для обычной работы достаточно открыть папку, один раз запустить расчёт и открыть результат в GaussView.</aside>
+
+<h2 id="s8"><span class="h-num">08</span>Источники</h2>
+<ol class="sources">
+<li><a href="https://gaussian.com/g16/g16bin_install.pdf">Gaussian, Inc. • установка Gaussian 16 из бинарного дистрибутива</a></li>
+<li><a href="https://gaussian.com/wp-content/uploads/dl/gv6.pdf">GaussView 6 • руководство</a></li>
+<li><a href="https://gaussian.com/wp-content/uploads/dl/remote.pdf">Gaussian • визуализация удалённых расчётов</a></li>
+<li><a href="https://learn.microsoft.com/windows/wsl/filesystems">Microsoft • работа с файлами WSL и Windows</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/wsl/vhd-size">Microsoft • размер виртуального диска WSL</a></li>
+</ol>
+<p class="disclaimer">Пути и имена папок приведены как пример. Синтаксис команд проверяй по документации своей версии Gaussian.</p>

@@ -1,0 +1,94 @@
+{
+  "areas": [
+    {
+      "id": "coordination",
+      "tag": "coordination",
+      "title": {"en": "Coordination chemistry", "ru": "Координационная химия", "uz": "Koordinatsion kimyo"},
+      "description": {
+        "en": "Synthesis of Co(II), Ni(II), Cu(II), Zn(II) and Ce(III) complexes with benzimidazole, benzothiazole and β-diketonate ligands.",
+        "ru": "Синтез комплексов Co(II), Ni(II), Cu(II), Zn(II) и Ce(III) с бензимидазольными, бензотиазольными и β-дикетонатными лигандами.",
+        "uz": "Benzimidazol, benzotiazol va β-diketonat ligandlari bilan Co(II), Ni(II), Cu(II), Zn(II) va Ce(III) komplekslarini sintez qilish."
+      },
+      "images": []
+    },
+    {
+      "id": "crystallography",
+      "tag": "crystal-structure",
+      "title": {"en": "Single-crystal X-ray diffraction", "ru": "Монокристальная рентгеновская дифракция", "uz": "Monokristall rentgen difraksiyasi"},
+      "description": {
+        "en": "Data collection, structure solution and refinement with Bruker APEX, Olex2 and SHELX; validation with PLATON and Mercury.",
+        "ru": "Сбор данных, решение и уточнение структур в Bruker APEX, Olex2 и SHELX; проверка в PLATON и Mercury.",
+        "uz": "Bruker APEX, Olex2 va SHELX da ma’lumot yig‘ish, tuzilmani yechish va aniqlashtirish; PLATON va Mercury da tekshirish."
+      },
+      "images": []
+    },
+    {
+      "id": "hirshfeld",
+      "tag": "hirshfeld",
+      "title": {"en": "Intermolecular interactions", "ru": "Межмолекулярные взаимодействия", "uz": "Molekulalararo o‘zaro ta’sirlar"},
+      "description": {
+        "en": "Hirshfeld surfaces, two-dimensional fingerprint plots and void analysis in CrystalExplorer to quantify crystal packing.",
+        "ru": "Поверхности Хиршфельда, двумерные графики «отпечатков пальцев» и анализ пустот в CrystalExplorer для количественного описания упаковки.",
+        "uz": "Kristall joylashuvini miqdoriy baholash uchun CrystalExplorer da Hirshfeld sirtlari, ikki o‘lchamli «barmoq izi» grafiklari va bo‘shliqlar tahlili."
+      },
+      "images": []
+    },
+    {
+      "id": "dft",
+      "tag": "dft",
+      "title": {"en": "Density functional theory", "ru": "Теория функционала плотности", "uz": "Zichlik funksionali nazariyasi"},
+      "description": {
+        "en": "Geometry, frontier orbitals and electronic structure of complexes with Gaussian and GaussView.",
+        "ru": "Геометрия, граничные орбитали и электронная структура комплексов в Gaussian и GaussView.",
+        "uz": "Gaussian va GaussView yordamida komplekslar geometriyasi, chegaraviy orbitallari va elektron tuzilishi."
+      },
+      "images": []
+    },
+    {
+      "id": "sorption",
+      "tag": "sorption",
+      "title": {"en": "Rare-earth element sorption", "ru": "Сорбция редкоземельных элементов", "uz": "Noyob yer elementlari sorbsiyasi"},
+      "description": {
+        "en": "Ligand-impregnated sorbents for La(III), Ce(III) and Sm(III): isotherms, kinetics, column experiments and thermal stability.",
+        "ru": "Сорбенты, импрегнированные лигандами, для La(III), Ce(III) и Sm(III): изотермы, кинетика, колоночные эксперименты и термостабильность.",
+        "uz": "La(III), Ce(III) va Sm(III) uchun ligand shimdirilgan sorbentlar: izotermalar, kinetika, kolonka tajribalari va termik barqarorlik."
+      },
+      "images": []
+    },
+    {
+      "id": "spectroscopy",
+      "tag": "spectroscopy",
+      "title": {"en": "Spectroscopic and thermal analysis", "ru": "Спектроскопия и термический анализ", "uz": "Spektroskopiya va termik tahlil"},
+      "description": {
+        "en": "FTIR, Raman, UV–Vis and fluorescence spectroscopy together with TG/DSC to characterize complexes and sorbents.",
+        "ru": "ИК-Фурье, рамановская, УФ–видимая и флуоресцентная спектроскопия, а также ТГ/ДСК для характеризации комплексов и сорбентов.",
+        "uz": "Komplekslar va sorbentlarni tavsiflash uchun FTIR, Raman, UB–ko‘rinuvchi va fluoressent spektroskopiya hamda TG/DSK."
+      },
+      "images": []
+    },
+    {
+      "id": "docking",
+      "tag": "docking",
+      "title": {"en": "Molecular docking", "ru": "Молекулярный докинг", "uz": "Molekulyar doking"},
+      "description": {
+        "en": "Docking studies with AutoDock Vina, MGLTools and PyMOL.",
+        "ru": "Докинг в AutoDock Vina, MGLTools и PyMOL.",
+        "uz": "AutoDock Vina, MGLTools va PyMOL yordamida doking tadqiqotlari."
+      },
+      "images": []
+    },
+    {
+      "id": "hydrogen",
+      "tag": "hydrogen",
+      "title": {"en": "Hydrogen and CO₂", "ru": "Водород и CO₂", "uz": "Vodorod va CO₂"},
+      "description": {
+        "en": "Blue hydrogen production by pyrolysis, hydrogen purification and CO₂ capture at Kyushu University.",
+        "ru": "Получение «голубого» водорода пиролизом, очистка водорода и улавливание CO₂ в Университете Кюсю.",
+        "uz": "Kyushu universitetida piroliz orqali «ko‘k» vodorod olish, vodorodni tozalash va CO₂ ni ushlash."
+      },
+      "images": []
+    }
+  ],
+  "gallery": [],
+  "visualizationTypes": ["molecular-structure", "crystal-packing", "hirshfeld-surface", "homo-lumo", "spectrum", "graphical-abstract"]
+}

@@ -1,0 +1,270 @@
+{
+  "name": "Sardor Murodov",
+  "givenName": "Sardor",
+  "familyName": "Murodov",
+  "title": {
+    "en": "Inorganic and structural chemistry",
+    "ru": "Неорганическая и структурная химия",
+    "uz": "Noorganik va struktur kimyo"
+  },
+  "headline": {
+    "en": "Coordination compounds, single-crystal X-ray diffraction and rare-earth sorption",
+    "ru": "Координационные соединения, рентгеноструктурный анализ и сорбция редкоземельных элементов",
+    "uz": "Koordinatsion birikmalar, rentgen-struktur tahlil va noyob yer elementlari sorbsiyasi"
+  },
+  "location": {
+    "en": "Fukuoka, Japan",
+    "ru": "Фукуока, Япония",
+    "uz": "Fukuoka, Yaponiya"
+  },
+  "email": "sardor.08122003@gmail.com",
+  "photo": null,
+  "logo": null,
+  "affiliations": [
+    {
+      "id": "kyushu",
+      "organization": "Kyushu University",
+      "place": {
+        "en": "Fukuoka, Japan",
+        "ru": "Фукуока, Япония",
+        "uz": "Fukuoka, Yaponiya"
+      },
+      "role": {
+        "en": "SATREPS/JICA Research Student",
+        "ru": "Стажёр-исследователь SATREPS/JICA",
+        "uz": "SATREPS/JICA tadqiqotchi-stajyori"
+      },
+      "start": "2026-10",
+      "current": true,
+      "url": "https://www.kyushu-u.ac.jp/en/",
+      "end": "2027-03"
+    },
+    {
+      "id": "nuuz",
+      "organization": "National University of Uzbekistan named after Mirzo Ulugbek",
+      "place": {
+        "en": "Tashkent, Uzbekistan",
+        "ru": "Ташкент, Узбекистан",
+        "uz": "Toshkent, O‘zbekiston"
+      },
+      "role": {
+        "en": "Master’s student, Inorganic Chemistry",
+        "ru": "Магистрант, неорганическая химия",
+        "uz": "Magistrant, noorganik kimyo"
+      },
+      "start": "2025-09",
+      "current": false,
+      "url": "https://nuu.uz/",
+      "end": "2026-06"
+    },
+    {
+      "id": "ujicy",
+      "organization": "Uzbekistan–Japan Innovation Centre of Youth",
+      "place": {
+        "en": "Tashkent, Uzbekistan",
+        "ru": "Ташкент, Узбекистан",
+        "uz": "Toshkent, O‘zbekiston"
+      },
+      "role": {
+        "en": "Junior Researcher, Chemistry and Petrochemistry",
+        "ru": "Младший научный сотрудник, химия и нефтехимия",
+        "uz": "Kichik ilmiy xodim, kimyo va neft-kimyo"
+      },
+      "start": "2023-09",
+      "current": false,
+      "end": "2026-09"
+    }
+  ],
+  "bio": {
+    "en": [
+      "Sardor Murodov is a chemist working where coordination chemistry meets crystallography. He synthesizes transition-metal and lanthanide complexes, determines their structures by single-crystal X-ray diffraction, and interprets their packing and electronic structure with Hirshfeld surface analysis and DFT calculations.",
+      "His second line of work is the recovery of rare-earth elements: solid extractants for La(III), Ce(III) and Sm(III) based on ligand-impregnated sorbents, studied through isotherms, kinetics, column experiments and thermal analysis. Since October 2026 he has been a SATREPS/JICA research student at Kyushu University, working on blue hydrogen production by pyrolysis, hydrogen purification and CO₂ capture."
+    ],
+    "ru": [
+      "Сардор Муродов — химик, работающий на стыке координационной химии и кристаллографии. Он синтезирует комплексы переходных металлов и лантаноидов, определяет их строение методом монокристальной рентгеновской дифракции и анализирует упаковку и электронную структуру с помощью поверхностей Хиршфельда и расчётов DFT.",
+      "Второе направление его работы — извлечение редкоземельных элементов: твёрдые экстрагенты для La(III), Ce(III) и Sm(III) на основе сорбентов, импрегнированных лигандами, которые изучаются через изотермы, кинетику, колоночные эксперименты и термический анализ. С октября 2026 года он стажёр-исследователь SATREPS/JICA в Университете Кюсю и занимается получением «голубого» водорода пиролизом, очисткой водорода и улавливанием CO₂."
+    ],
+    "uz": [
+      "Sardor Murodov — koordinatsion kimyo va kristallografiya chegarasida ishlaydigan kimyogar. U o‘tish metallari va lantanoidlarning komplekslarini sintez qiladi, ularning tuzilishini monokristall rentgen difraksiyasi orqali aniqlaydi hamda kristall joylashuvi va elektron tuzilishini Hirshfeld sirtlari tahlili va DFT hisoblari yordamida o‘rganadi.",
+      "Ishining ikkinchi yo‘nalishi — noyob yer elementlarini ajratib olish: ligand shimdirilgan sorbentlar asosidagi La(III), Ce(III) va Sm(III) uchun qattiq ekstragentlar izotermalar, kinetika, kolonka tajribalari va termik tahlil orqali o‘rganiladi. 2026-yil oktabridan boshlab u Kyushu universitetida SATREPS/JICA tadqiqotchi-stajyori sifatida piroliz orqali «ko‘k» vodorod olish, vodorodni tozalash va CO₂ ni ushlash ustida ishlamoqda."
+    ]
+  },
+  "links": {
+    "orcid": "https://orcid.org/0009-0000-2721-6678",
+    "googleScholar": "https://scholar.google.com/citations?user=YBvQPl8AAAAJ",
+    "scopus": "https://www.scopus.com/authid/detail.uri?authorId=60170097600",
+    "researchGate": "https://www.researchgate.net/profile/Sardor-Murodov-2",
+    "webOfScience": "https://www.webofscience.com/wos/author/record/MSW-3554-2025",
+    "lens": "https://www.lens.org/lens/profile/718548981/scholar",
+    "linkedin": "https://www.linkedin.com/in/sardor-murodov-050093374",
+    "github": ""
+  },
+  "orcidId": "0009-0000-2721-6678",
+  "metrics": {
+    "citations": null,
+    "hIndex": null,
+    "i10Index": null,
+    "source": "",
+    "updated": ""
+  },
+  "cv": {
+    "file": "documents/CV.pdf",
+    "updated": "2026-11-25",
+    "pages": 2
+  },
+  "skills": [
+    {
+      "id": "crystallography",
+      "label": {
+        "en": "Crystallography",
+        "ru": "Кристаллография",
+        "uz": "Kristallografiya"
+      },
+      "text": {
+        "en": "Single-crystal X-ray data collection, structure solution and refinement, Hirshfeld surface and void analysis.",
+        "ru": "Сбор монокристальных рентгеновских данных, решение и уточнение структур, анализ поверхностей Хиршфельда и пустот.",
+        "uz": "Monokristall rentgen ma’lumotlarini yig‘ish, tuzilmani yechish va aniqlashtirish, Hirshfeld sirti va bo‘shliqlar tahlili."
+      },
+      "tools": [
+        "Bruker APEX",
+        "Olex2",
+        "SHELX",
+        "CrystalExplorer",
+        "Mercury",
+        "PLATON"
+      ]
+    },
+    {
+      "id": "characterization",
+      "label": {
+        "en": "Characterization",
+        "ru": "Физико-химические методы",
+        "uz": "Fizik-kimyoviy usullar"
+      },
+      "text": {
+        "en": "FTIR, Raman, UV–Vis and fluorescence spectroscopy, TG/DSC, adsorption and column experiments.",
+        "ru": "ИК-Фурье, рамановская, УФ–видимая и флуоресцентная спектроскопия, ТГ/ДСК, адсорбционные и колоночные эксперименты.",
+        "uz": "FTIR, Raman, UB–ko‘rinuvchi va fluoressent spektroskopiya, TG/DSK, adsorbsion va kolonka tajribalari."
+      },
+      "tools": [
+        "FTIR",
+        "Raman",
+        "UV–Vis",
+        "TG/DSC"
+      ]
+    },
+    {
+      "id": "computational",
+      "label": {
+        "en": "Computational chemistry",
+        "ru": "Вычислительная химия",
+        "uz": "Hisoblash kimyosi"
+      },
+      "text": {
+        "en": "DFT calculations, molecular docking and materials modelling.",
+        "ru": "Расчёты DFT, молекулярный докинг и моделирование материалов.",
+        "uz": "DFT hisoblari, molekulyar doking va materiallarni modellashtirish."
+      },
+      "tools": [
+        "Gaussian 09",
+        "GaussView 6",
+        "AutoDock Vina",
+        "MGLTools",
+        "PyMOL",
+        "BIOVIA Materials Studio"
+      ]
+    },
+    {
+      "id": "data",
+      "label": {
+        "en": "Data analysis and illustration",
+        "ru": "Анализ данных и иллюстрации",
+        "uz": "Ma’lumotlar tahlili va tasvirlash"
+      },
+      "text": {
+        "en": "Processing of spectra and sorption data, scientific figures and chemical drawings.",
+        "ru": "Обработка спектров и сорбционных данных, научные рисунки и химические схемы.",
+        "uz": "Spektrlar va sorbsiya ma’lumotlarini qayta ishlash, ilmiy rasmlar va kimyoviy sxemalar."
+      },
+      "tools": [
+        "Origin",
+        "Excel",
+        "ChemDraw",
+        "Avogadro"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "code": "uz",
+      "name": {
+        "en": "Uzbek",
+        "ru": "Узбекский",
+        "uz": "O‘zbek tili"
+      },
+      "level": {
+        "en": "Native",
+        "ru": "Родной",
+        "uz": "Ona tili"
+      }
+    },
+    {
+      "code": "ru",
+      "name": {
+        "en": "Russian",
+        "ru": "Русский",
+        "uz": "Rus tili"
+      },
+      "level": {
+        "en": "Advanced",
+        "ru": "Свободное владение",
+        "uz": "Yuqori daraja"
+      }
+    },
+    {
+      "code": "tg",
+      "name": {
+        "en": "Tajik",
+        "ru": "Таджикский",
+        "uz": "Tojik tili"
+      },
+      "level": {
+        "en": "Advanced",
+        "ru": "Свободное владение",
+        "uz": "Yuqori daraja"
+      }
+    },
+    {
+      "code": "en",
+      "name": {
+        "en": "English",
+        "ru": "Английский",
+        "uz": "Ingliz tili"
+      },
+      "level": {
+        "en": "Working proficiency",
+        "ru": "Рабочий уровень",
+        "uz": "Ishchi daraja"
+      }
+    }
+  ],
+  "site": {
+    "url": "https://sardor-murodov.github.io/",
+    "productionHosts": [
+      "sardor-murodov.github.io"
+    ],
+    "gaMeasurementId": "G-YCDPV97E6S",
+    "privacyPolicy": "privacy/"
+  },
+  "scopusId": "60170097600",
+  "webOfScienceId": "MSW-3554-2025",
+  "peerReview": [
+    {
+      "journal": "Acta Crystallographica Section E: Crystallographic Communications",
+      "issn": "2056-9890",
+      "publisher": "IUCr Journals",
+      "count": 1,
+      "source": "ORCID"
+    }
+  ]
+}

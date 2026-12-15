@@ -1,0 +1,32 @@
+{
+  "theses": [
+    {
+      "id": "msc-thesis",
+      "degree": {"en": "Master’s thesis", "ru": "Магистерская диссертация", "uz": "Magistrlik dissertatsiyasi"},
+      "status": "in-progress",
+      "period": {"start": "2025", "end": null},
+      "institution": "National University of Uzbekistan named after Mirzo Ulugbek",
+      "topic": {
+        "en": "Rare-earth sorption using functionalized solid matrices",
+        "ru": "Сорбция редкоземельных элементов функционализированными твёрдыми матрицами",
+        "uz": "Funksionallashtirilgan qattiq matritsalar yordamida noyob yer elementlari sorbsiyasi"
+      },
+      "file": null
+    },
+    {
+      "id": "bsc-thesis",
+      "degree": {"en": "Bachelor’s thesis", "ru": "Выпускная квалификационная работа бакалавра", "uz": "Bakalavrlik bitiruv ishi"},
+      "status": "completed",
+      "period": {"start": "2025", "end": "2025"},
+      "institution": "National University of Uzbekistan named after Mirzo Ulugbek",
+      "topic": {
+        "en": "Transition-metal coordination compounds with β-diketonide derivatives",
+        "ru": "Координационные соединения переходных металлов с производными β-дикетонатов",
+        "uz": "β-diketonat hosilalari bilan o‘tish metallarining koordinatsion birikmalari"
+      },
+      "file": null
+    }
+  ],
+  "certificates": [],
+  "presentations": []
+}

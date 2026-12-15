@@ -254,7 +254,12 @@
       "sardor-murodov.github.io"
     ],
     "gaMeasurementId": "G-YCDPV97E6S",
-    "privacyPolicy": "privacy/"
+    "privacyPolicy": "privacy/",
+    "verification": {
+      "google": "qPwcDA_8jtQbvt_nt79HwxWpoG26QsEC_ew0w5LevDk",
+      "yandex": "efde239f625890a3",
+      "bing": ""
+    }
   },
   "scopusId": "60170097600",
   "webOfScienceId": "MSW-3554-2025",

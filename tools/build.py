@@ -456,6 +456,14 @@ class Site:
             '<meta name="theme-color" content="#FFFFFF">',
             '<meta name="color-scheme" content="light dark">',
         ]
+        if path == "":
+            ver = (self.profile.get("site") or {}).get("verification") or {}
+            if ver.get("google"):
+                parts.append(f'<meta name="google-site-verification" content="{e(ver["google"])}">')
+            if ver.get("yandex"):
+                parts.append(f'<meta name="yandex-verification" content="{e(ver["yandex"])}">')
+            if ver.get("bing"):
+                parts.append(f'<meta name="msvalidate.01" content="{e(ver["bing"])}">')
         if canonical:
             parts.append(f'<link rel="canonical" href="{e(canonical)}">')
         parts += [

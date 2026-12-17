@@ -23,7 +23,11 @@
     "width": 720,
     "height": 955
   },
-  "logo": null,
+  "logo": {
+    "src": "assets/logos/logo.webp",
+    "width": 192,
+    "height": 192
+  },
   "affiliations": [
     {
       "id": "kyushu",
@@ -278,7 +282,12 @@
   ],
   "portrait": {
     "src": "assets/images/portrait.webp",
-    "width": 820,
-    "height": 1088
+    "width": 640,
+    "height": 849
+  },
+  "logoDark": {
+    "src": "assets/logos/logo-dark.webp",
+    "width": 192,
+    "height": 192
   }
 }

@@ -493,6 +493,7 @@ class Site:
             f'<meta name="twitter:title" content="{e(title)}">',
             f'<meta name="twitter:description" content="{e(desc)}">',
             f'<link rel="icon" href="{r}assets/icons/favicon.svg" type="image/svg+xml">',
+            f'<link rel="apple-touch-icon" href="{r}assets/icons/apple-touch-icon.png">',
             f'<link rel="preload" href="{r}assets/fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>',
             f'<link rel="preload" href="{r}assets/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>',
             f'<link rel="stylesheet" href="{r}style.css">',

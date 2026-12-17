@@ -198,7 +198,7 @@
     ROOT.dataset.theme = theme;
     store.set('theme', theme);
     const meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1017' : '#FBFAF7');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b141e' : '#FBFAF7');
   }
 
   /* ------------------------------------------------------------------ header navigation */
@@ -1356,7 +1356,7 @@ function initGeometry(){
  host.removeAttribute('aria-hidden')
  host.innerHTML=`<svg tabindex="0" role="img" aria-label="${labels[4]}" viewBox="-244 -198 488 396">
  <defs>${[['lig','white','#cbbdff','#584096'],['metal','#fff8dd','#ffbf77','#a24929']].map(([id,a,b,c])=>`<radialGradient id="${id}" cx=".32" cy=".24" r=".78"><stop stop-color="${a}"/><stop offset=".42" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`).join('')}</defs>
- <g fill="none" stroke="#ddd4ff" opacity=".38"><circle r="178" stroke-dasharray="1 5"/><circle r="158" stroke-opacity=".48"/><circle r="185" stroke-width="5" stroke-dasharray="1 31.29"/><path d="M-223 0H223M0-196V196" stroke-dasharray="2 6"/></g>
+ <defs><radialGradient id="lens" cx=".42" cy=".34" r=".68"><stop stop-color="var(--lens)"/><stop offset=".85" stop-color="var(--lens)" stop-opacity=".84"/><stop offset="1" stop-color="var(--lens)" stop-opacity=".52"/></radialGradient><linearGradient id="edge" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".38" stop-color="#ffffff18"/><stop offset=".79" stop-color="#b0f3ffb0"/><stop offset="1" stop-color="#ffffff35"/></linearGradient></defs><circle r="190" fill="url(#lens)" stroke="url(#edge)" stroke-width="2"/><g fill="none" stroke="var(--grid)" opacity=".48"><circle r="178" stroke-dasharray="1 5"/><circle r="158" stroke-opacity=".48"/><circle r="185" stroke-width="5" stroke-dasharray="1 31.29"/><path d="M-223 0H223M0-196V196" stroke-dasharray="2 6"/></g>
  <g class="model"></g></svg>
  <div class="model-controls"><button aria-label="${labels[6]}">←</button><div aria-live="polite"></div><button aria-label="${labels[5]}">→</button></div>`
  const svg=$('svg',host),layer=$('.model',host)
@@ -1429,6 +1429,8 @@ function initFinder(){
 
   async function boot() {
     try { history.scrollRestoration = 'manual'; } catch (e) { /* ignore */ }
+    const themeMeta = $('meta[name=theme-color]');
+    if(themeMeta) themeMeta.content = ROOT.dataset.theme==='light'?'#FBFAF7':'#0b141e';
     state.lang = initialLang();
     ROOT.lang = state.lang === 'uz' ? 'uz-Latn' : state.lang;
     if (W.__I18N__) state.i18n = W.__I18N__;

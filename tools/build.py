@@ -457,7 +457,7 @@ class Site:
         og_image = self.abs_url(photo["src"]) if (photo and self.url) else ""
         parts = [
             "<!doctype html>",
-            f'<html lang="{lang}" data-theme="light">',
+            f'<html lang="{lang}" data-theme="dark">',
             "<head>",
             '<meta charset="utf-8">',
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
@@ -465,7 +465,7 @@ class Site:
             f'<meta name="description" content="{e(desc)}">',
             f'<meta name="author" content="{e(self.profile.get("name", ""))}">',
             '<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index, follow">',
-            '<meta name="theme-color" content="#FBFAF7">',
+            '<meta name="theme-color" content="#0b141e">',
             '<meta name="color-scheme" content="light dark">',
         ]
         if path == "":

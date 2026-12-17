@@ -18,6 +18,7 @@ them; it only reads them and writes generated files.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import datetime as dt
 import html
 import json
@@ -30,6 +31,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SCRIPT_VERSION = hashlib.sha256((ROOT / "script.js").read_bytes()).hexdigest()[:12]
+STYLE_VERSION = hashlib.sha256((ROOT / "style.css").read_bytes()).hexdigest()[:12]
 DATA = ROOT / "data"
 LANGS = ("en", "ru", "uz")
 TODAY = dt.date.today().isoformat()
@@ -496,7 +499,7 @@ class Site:
             f'<link rel="apple-touch-icon" href="{r}assets/icons/apple-touch-icon.png">',
             f'<link rel="preload" href="{r}assets/fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>',
             f'<link rel="preload" href="{r}assets/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>',
-            f'<link rel="stylesheet" href="{r}style.css">',
+            f'<link rel="stylesheet" href="{r}style.css?v={STYLE_VERSION}">',
             EARLY,
         ]
         if jsonld:
@@ -599,7 +602,7 @@ class Site:
         scripts = [f'<script src="{r}data/i18n.js" defer></script>']
         if data_script:
             scripts = [f'<script src="{r}{data_script}" defer></script>']
-        scripts.append(f'<script src="{r}script.js" defer></script>')
+        scripts.append(f'<script src="{r}script.js?v={SCRIPT_VERSION}" defer></script>')
         attrs = f' data-page="{page}" data-base="{r}"' + (f' data-section="{section}"' if section else "") + (' data-math="true"' if math else "")
         return (self.head(r=r, title=title, desc=desc, path=path, lang=lang, jsonld=jsonld, title_l10n=title_l10n, extra=extra_head, noindex=noindex)
                 + "\n" + "\n".join(scripts) + f"\n<body{attrs}>\n{SPRITE}\n{self.header(r)}\n<main id=\"main\" tabindex=\"-1\">\n{body}\n</main>\n{self.footer(r) if footer else ""}{scripts_after}\n</body>\n</html>\n")

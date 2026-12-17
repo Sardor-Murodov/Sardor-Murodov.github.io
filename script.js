@@ -499,7 +499,7 @@
     ].filter(Boolean);
 
     const profileHtml = `
-      <section class="hero ${portrait ? '' : 'hero--no-photo'}" id="profile" aria-labelledby="profile-name">
+      <section class="hero" id="profile" aria-labelledby="profile-name">
         <div class="hero__art" aria-hidden="true"></div>
         <div class="container hero__inner">
           <div class="hero__text">
@@ -513,7 +513,7 @@
             </div>
             ${links.length ? `<ul class="hero__links">${links.map((l) => `<li><a href="${esc(l.url)}" rel="me noopener" target="_blank">${esc(l.label)}</a></li>`).join('')}</ul>` : ''}
           </div>
-          ${portrait ? `<figure class="hero__portrait"><img src="${esc(portrait.src)}" width="${Number(portrait.width) || 820}" height="${Number(portrait.height) || 1088}" alt="${esc(t('profile.photoAlt', { name: p.name }))}" fetchpriority="high" decoding="async"></figure>` : ''}
+          ${portrait ? `<figure class="hero__portrait"><img src="${esc(portrait.src)}" width="${Number(portrait.width) || 820}" height="${Number(portrait.height) || 1088}" alt="${esc(t('profile.photoAlt', { name: p.name }))}" fetchpriority="high" decoding="async"></figure>` : '<div class="hero__slot" aria-hidden="true"></div>'}
         </div>
         ${facts.length ? `<div class="container hero__facts-wrap"><ul class="hero__facts">${facts.join('')}</ul></div>` : ''}
       </section>`;

@@ -293,7 +293,7 @@
           sub.hidden = !on;
         });
       });
-      W.matchMedia('(min-width: 1024px)').addEventListener('change', (m) => { if (m.matches) setOpen(false); });
+      W.matchMedia('(min-width: 1191px)').addEventListener('change', (m) => { if (m.matches) setOpen(false); });
       state.closeMobileNav = () => setOpen(false);
     }
   }
@@ -398,7 +398,7 @@
     applyChromeI18n(app);
     setActiveNav(state.route);
     updateTitle();
-    bindView(state.route);
+    bindView(state.route); if(id==='home') initGeometry();
     if (opts.keepScroll) return;
     const y = opts.restore ? (state.scroll.get(state.route) || 0) : 0;
     W.scrollTo(0, y);
@@ -507,7 +507,7 @@
             <h1 class="hero__name" id="profile-name">${esc(p.name)}</h1>
             <p class="hero__headline">${esc(pick(p.headline))}</p>
             <div class="hero__actions">
-              <a class="btn btn--primary btn--lg" href="#publications">${icon('article')}<span>${esc(t('home.allPublications'))}</span></a>
+              <a class="btn btn--primary btn--lg" href="#publications">${icon('article')}<span>${esc(t('page.publications.title')+' · '+pubs().length)}</span></a>
               <a class="btn btn--glass btn--lg" href="#research">${icon('flask')}<span>${esc(t('nav.research'))}</span></a>
               ${cv ? `<a class="btn btn--glass btn--lg" href="#cv">${icon('cv')}<span>${esc(t('cv.view'))}</span></a>` : ''}
             </div>
@@ -569,7 +569,7 @@
 
     const contactHtml = section({ id: 'h-contact', title: t('home.contact'), lead: t('home.contactLead'), body: contactBlock() });
 
-    return `${profileHtml}<div class="home-sections">${overview}${interests}${selectedHtml}${documents}${current}${libHtml}${timelineHtml}${affHtml}${contactHtml}</div>`;
+    return `${profileHtml}<div class="home-sections">${selectedHtml}${interests}${current}${libHtml}${documents}${overview}${timelineHtml}${affHtml}${contactHtml}</div>`;
   }
 
   function metricsBlock() {
@@ -1349,6 +1349,84 @@
   }
 
   /* ------------------------------------------------------------------ boot */
+function initGeometry(){
+ const host=$('.hero__slot')
+ if(!host)return
+ const labels=pick({en:['Octahedral','Tetrahedral','Square planar','Ideal geometry','Drag or use arrow keys to rotate','Next geometry','Previous geometry'],ru:['Октаэдр','Тетраэдр','Квадратная плоскость','Идеальная геометрия','Вращайте мышью или стрелками','Следующая геометрия','Предыдущая геометрия'],uz:['Oktaedr','Tetraedr','Kvadrat tekislik','Ideal geometriya','Aylantirish uchun suring yoki strelkalarni bosing','Keyingi shakl','Oldingi shakl']})
+ host.removeAttribute('aria-hidden')
+ host.innerHTML=`<svg tabindex="0" role="img" aria-label="${labels[4]}" viewBox="-244 -198 488 396">
+ <defs>${[['lig','white','#cbbdff','#584096'],['metal','#fff8dd','#ffbf77','#a24929']].map(([id,a,b,c])=>`<radialGradient id="${id}" cx=".32" cy=".24" r=".78"><stop stop-color="${a}"/><stop offset=".42" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`).join('')}</defs>
+ <g fill="none" stroke="#ddd4ff" opacity=".38"><circle r="178" stroke-dasharray="1 5"/><circle r="158" stroke-opacity=".48"/><circle r="185" stroke-width="5" stroke-dasharray="1 31.29"/><path d="M-223 0H223M0-196V196" stroke-dasharray="2 6"/></g>
+ <g class="model"></g></svg>
+ <div class="model-controls"><button aria-label="${labels[6]}">←</button><div aria-live="polite"></div><button aria-label="${labels[5]}">→</button></div>`
+ const svg=$('svg',host),layer=$('.model',host)
+ const oct=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]
+ const shapes=[oct,[[1,1,1],[-1,-1,1],[1,-1,-1],[-1,1,-1]].map(p=>p.map(x=>x/Math.sqrt(3))),oct.slice(0,4)]
+ let i=0,a=.68,b=.49,drag
+ function draw(){
+ const points=shapes[i].map(([x,y,z])=>{
+ const u=x*Math.cos(a)-z*Math.sin(a),v=z*Math.cos(a)+x*Math.sin(a)
+ return [u*142,(y*Math.cos(b)-v*Math.sin(b))*142,y*Math.sin(b)+v*Math.cos(b)]
+ })
+ const line=([x,y],[u,v],style)=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" ${style}/>`
+ let edges='',faces=''
+ points.forEach((p,j)=>points.slice(j+1).forEach(q=>{
+ if(Math.hypot(q[0]-p[0],q[1]-p[1],142*(q[2]-p[2]))<270 || i===2)
+ edges+=line(p,q,`stroke="#d4c1ff" stroke-opacity="${.52+.23*(q[2]+p[2])}" stroke-width="1.25"`)
+ }))
+ const triangles=i===0?[[0,2,4],[0,3,4],[1,2,4],[1,3,4],[0,2,5],[0,3,5],[1,2,5],[1,3,5]]:i===1?[[0,1,2],[0,1,3],[0,2,3],[1,2,3]]:[[0,2,1],[0,3,1]]
+ for(const tri of triangles)faces+=`<polygon fill="#b097ff" opacity="${.11+.055*tri.reduce((s,k)=>s+points[k][2],0)}" points="${tri.map(k=>points[k].slice(0,2).join(',')).join(' ')}"/>`
+ const atom=([x,y,z],m=false)=>`<circle cx="${x}" cy="${y}" r="${m?29:17+5*z}" fill="url(#${m?'metal':'lig'})" stroke="#fff9" stroke-width=".8"/>`
+ const half=front=>points.filter(p=>(p[2]>0)===front).sort((p,q)=>p[2]-q[2]).map(p=>line(p,p.map(x=>x* Math.min(1,28/Math.max(1,Math.hypot(p[0],p[1])))),`stroke="#f7edff" stroke-width="4" opacity="${front?.8:.44}"`)+atom(p)).join('')
+ layer.innerHTML=faces+edges+half(false)+atom([0,0,0],true)+half(true)
+ }
+ function select(n){
+ i=(n+3)%3;a=i===1?.32:.68;b=i===2?.81:.49
+ $('.model-controls div',host).innerHTML=`<small>${labels[3]} · ML${i?'₄':'₆'}</small>${labels[i]}`
+ draw()
+ }
+ $$('button',host).forEach((el,k)=>el.onclick=()=>select(i+(k?1:-1)))
+ svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,a,b]}
+ svg.onlostpointercapture=()=>drag=null
+ svg.onpointermove=e=>{if(drag){a=drag[2]-(e.clientX-drag[0])/100;b=drag[3]-(e.clientY-drag[1])/100;draw()}}
+ svg.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();a+=({ArrowRight:-.14,ArrowLeft:.14}[e.key]||0);b+=({ArrowUp:.14,ArrowDown:-.14}[e.key]||0);draw()}
+ select(0)
+}
+function initFinder(){
+ const button=D.createElement('button'),box=D.createElement('dialog')
+ button.className='btn-icon finder-open'
+ button.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>'
+ $('.menu-toggle').before(button)
+ box.className='finder'
+ BODY.append(box)
+ const words=()=>pick({en:['Search site','Title, author, DOI or topic','No matches. Try another keyword.','Close'],ru:['Поиск по сайту','Название, автор, DOI или тема','Ничего не найдено. Измените запрос.','Закрыть'],uz:['Saytdan qidirish','Sarlavha, muallif, DOI yoki mavzu','Natija topilmadi. Boshqa so‘z kiriting.','Yopish']})
+ const label=()=>button.setAttribute('aria-label',button.title=words()[0]+' (Ctrl+K)')
+ label()
+ new MutationObserver(label).observe(ROOT,{attributes:true,attributeFilter:['lang']})
+ function open(){
+ const menu=$('.menu-toggle'); if(menu.getAttribute('aria-expanded')==='true')menu.click()
+ const [title,hint,empty,close]=words()
+ box.setAttribute('aria-label',title)
+ box.innerHTML=`<div><input type="search" aria-label="${title}" placeholder="${hint}"><button class="btn-icon" aria-label="${close}">×</button></div><section></section>`
+ const input=$('input',box),list=$('section',box)
+ $('button',box).onclick=()=>box.close()
+ const lib=state.data.library||{}
+ const rows=Object.keys(ROUTES).filter(id=>id!=='home'&&(id!=='certificates'||certificates().length)).map(id=>['#'+id,t('page.'+id+'.title'),'§',id])
+ for(const kind of ['manuals','books'])for(const x of lib[kind]||[])rows.push([(kind==='books'?'library':'manuals')+'/'+x.slug+'/'+(location.protocol==='file:'?'index.html':''),pick(x.title),t('nav.library'),JSON.stringify(x.title)])
+ for(const x of pubs())rows.push(['publications/'+x.id+'/'+(location.protocol==='file:'?'index.html':''),pick(x.title),x.year+' · '+(x.journalShort||x.journal),JSON.stringify([x.authors,x.doi,x.elements,x.keywords,x.tags,x.journal])])
+ input.oninput=()=>{
+ const tokens=input.value.toLowerCase().trim().split(/\s+/)
+ list.innerHTML=rows.filter(r=>tokens.every(w=>r.slice(1).join(' ').toLowerCase().includes(w))).map(([href,name,tag])=>`<a href="${esc(href)}"><small>${esc(String(tag))}</small>${esc(name)}</a>`).join('')||`<p role="status">${empty}</p>`
+ list.scrollTop=0
+ }
+ input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('a',list)?.click()}}
+ list.onclick=e=>{if(e.target.closest('a'))box.close()}
+ input.oninput();box.showModal();input.focus()
+ }
+ button.onclick=open
+ D.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'&&!$('dialog[open]')){e.preventDefault();open()}})
+}
+
   async function boot() {
     try { history.scrollRestoration = 'manual'; } catch (e) { /* ignore */ }
     state.lang = initialLang();
@@ -1359,7 +1437,7 @@
     $$('.lang-switch__btn').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
     if (PAGE === 'app') {
-      state.data = await loadData();
+      state.data = await loadData(); initFinder();
       state.i18n = state.data.i18n || state.data.translations || state.i18n;
       applyChromeI18n();
       initNav();

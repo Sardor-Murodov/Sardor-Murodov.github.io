@@ -191,13 +191,14 @@
     applyChromeI18n();
     if (rerender && PAGE === 'app' && state.data) renderRoute(state.route, { keepScroll: true });
     else if (PAGE !== 'app') updateStaticTitle();
+    D.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
   }
 
   function setTheme(theme) {
     ROOT.dataset.theme = theme;
     store.set('theme', theme);
     const meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#18151D' : '#FFFFFF');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1017' : '#FBFAF7');
   }
 
   /* ------------------------------------------------------------------ header navigation */
@@ -490,30 +491,31 @@
     const selected = pubs().filter((x) => x.selected).sort(byDateDesc).slice(0, 4);
     const lib = state.data.library || { manuals: [], books: [] };
 
+    const portrait = p.portrait && safeUrl(p.portrait.src) ? p.portrait : null;
+    const facts = [
+      ...affils.map((a, i) => `<li class="fact glass">${icon(i === 0 ? 'flask' : 'cap', 'fact__icon')}<span class="fact__label">${esc(t('hero.position'))}</span><strong class="fact__value">${esc(pick(a.role))}</strong><span class="fact__sub">${esc(a.organization)}</span></li>`),
+      has(pick(p.location)) ? `<li class="fact glass">${icon('pin', 'fact__icon')}<span class="fact__label">${esc(t('hero.location'))}</span><strong class="fact__value">${esc(pick(p.location))}</strong>${has(p.orcidId) ? `<span class="fact__sub num">ORCID ${esc(p.orcidId)}</span>` : ''}</li>` : '',
+      has(p.email) ? `<li class="fact glass">${icon('mail', 'fact__icon')}<span class="fact__label">${esc(t('hero.contact'))}</span><a class="fact__value fact__mail" href="mailto:${esc(p.email)}">${esc(p.email)}</a><span class="fact__sub">${esc(t('hero.write'))}</span></li>` : ''
+    ].filter(Boolean);
+
     const profileHtml = `
-      <section class="profile ${photo ? '' : 'profile--no-photo'}" id="profile" aria-labelledby="profile-name">
-        <div class="container">
-          <div class="profile__inner">
-            <div class="profile__grid">
-              ${photo ? `<figure class="profile__photo"><img src="${esc(photo.src)}" width="${Number(photo.width) || 420}" height="${Number(photo.height) || 525}" alt="${esc(t('profile.photoAlt', { name: p.name }))}" loading="eager" fetchpriority="high" decoding="async"></figure>` : ''}
-              <div class="profile__text">
-                <h1 class="profile__name" id="profile-name">${esc(p.name)}</h1>
-                <p class="profile__title">${esc(pick(p.title))}</p>
-                <p class="profile__headline">${esc(pick(p.headline))}</p>
-                ${affils.length ? `<ul class="profile__affils">${affils.map((a) => `<li class="profile__affil"><strong>${esc(pick(a.role))}</strong><span>${esc(a.organization)}</span></li>`).join('')}</ul>` : ''}
-                <div class="profile__meta">
-                  ${has(p.email) ? `<a href="mailto:${esc(p.email)}">${icon('mail')}<span>${esc(p.email)}</span></a>` : ''}
-                  ${has(pick(p.location)) ? `<span>${icon('pin')}<span>${esc(pick(p.location))}</span></span>` : ''}
-                </div>
-                ${links.length ? `<div class="profile__links">${links.map((l) => `<a href="${esc(l.url)}" rel="me noopener" target="_blank">${esc(l.label)}${l.key === 'orcid' && p.orcidId ? ` <span class="muted num">${esc(p.orcidId)}</span>` : ''}</a>`).join('')}</div>` : ''}
-                <div class="profile__actions">
-                  ${cv ? `<a class="btn btn--primary" href="#cv">${icon('cv')}<span>${esc(t('cv.view'))}</span></a><a class="btn btn--secondary" href="${esc(cv.file)}" download>${icon('download')}<span>${esc(t('cv.download'))}</span></a>` : ''}
-                  <a class="btn btn--secondary" href="#publications">${icon('article')}<span>${esc(t('home.allPublications'))}</span></a>
-                </div>
-              </div>
+      <section class="hero ${portrait ? '' : 'hero--no-photo'}" id="profile" aria-labelledby="profile-name">
+        <div class="hero__art" aria-hidden="true"></div>
+        <div class="container hero__inner">
+          <div class="hero__text">
+            <p class="eyebrow hero__eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>${esc(pick(p.title))}</p>
+            <h1 class="hero__name" id="profile-name">${esc(p.name)}</h1>
+            <p class="hero__headline">${esc(pick(p.headline))}</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary btn--lg" href="#publications">${icon('article')}<span>${esc(t('home.allPublications'))}</span></a>
+              <a class="btn btn--glass btn--lg" href="#research">${icon('flask')}<span>${esc(t('nav.research'))}</span></a>
+              ${cv ? `<a class="btn btn--glass btn--lg" href="#cv">${icon('cv')}<span>${esc(t('cv.view'))}</span></a>` : ''}
             </div>
+            ${links.length ? `<ul class="hero__links">${links.map((l) => `<li><a href="${esc(l.url)}" rel="me noopener" target="_blank">${esc(l.label)}</a></li>`).join('')}</ul>` : ''}
           </div>
+          ${portrait ? `<figure class="hero__portrait"><img src="${esc(portrait.src)}" width="${Number(portrait.width) || 820}" height="${Number(portrait.height) || 1088}" alt="${esc(t('profile.photoAlt', { name: p.name }))}" fetchpriority="high" decoding="async"></figure>` : ''}
         </div>
+        ${facts.length ? `<div class="container hero__facts-wrap"><ul class="hero__facts">${facts.join('')}</ul></div>` : ''}
       </section>`;
 
     const overview = section({
@@ -567,7 +569,7 @@
 
     const contactHtml = section({ id: 'h-contact', title: t('home.contact'), lead: t('home.contactLead'), body: contactBlock() });
 
-    return `<div class="stage" id="stage">${profileHtml}<div class="sheet">${overview}${documents}${interests}${selectedHtml}${current}${timelineHtml}${affHtml}${libHtml}${contactHtml}</div></div>`;
+    return `${profileHtml}<div class="home-sections">${overview}${interests}${selectedHtml}${documents}${current}${libHtml}${timelineHtml}${affHtml}${contactHtml}</div>`;
   }
 
   function metricsBlock() {
@@ -930,18 +932,26 @@
 
   function libCard(item, kind) {
     const href = `${BASE}${kind === 'manual' ? 'manuals' : 'library'}/${item.slug}/`;
-    const published = kind === 'book' ? (item.chapters || []).filter((c) => c.status === 'published').length : 0;
-    const planned = kind === 'book' ? (item.chapters || []).filter((c) => c.status !== 'published').length : 0;
-    const meta = kind === 'book'
-      ? `${esc(tn('count.chapters', published))}${planned ? `, ${esc(t('lib.planned', { n: planned }))}` : ''}`
-      : esc(t('card.updated', { date: fmtDate(item.updated, true) }));
+    if (kind === 'book') {
+      const facts = [item.pages ? tn('count.pages', item.pages) : '', item.parts ? `${item.parts} ${t('lib.parts')}` : '', item.topics ? `${item.topics} ${t('lib.topics')}` : ''].filter(Boolean);
+      return `
+      <li><a class="lib-card lib-card--book" href="${esc(href)}">
+        <span class="lib-card__cover"><img src="${esc(`${BASE}library/${item.slug}/cover.webp`)}" width="840" height="1188" alt="" loading="lazy" decoding="async"></span>
+        <span class="lib-card__body">
+          <span class="lib-card__top"><span class="lib-card__kind">${esc(t('lib.book'))} · PDF</span><span class="badge">${esc(t(`lang.${item.lang}`))}</span></span>
+          <span class="lib-card__title">${esc(pick(item.title))}</span>
+          ${has(item.subtitle) ? `<span class="lib-card__sw">${esc(pick(item.subtitle))}</span>` : ''}
+          <span class="lib-card__meta"><span class="num">${esc(facts.join(' · '))}</span>${icon('arrow-right', 'card__arrow')}</span>
+        </span>
+      </a></li>`;
+    }
     return `
       <li><a class="lib-card" href="${esc(href)}">
-        <div class="lib-card__top"><span class="lib-card__kind">${esc(t(kind === 'manual' ? 'lib.manual' : 'lib.book'))}</span><span class="badge">${esc(t(`lang.${item.lang}`))}</span></div>
+        <div class="lib-card__top"><span class="lib-card__kind">${esc(t('lib.manual'))}</span><span class="badge">${esc(t(`lang.${item.lang}`))}</span></div>
         <h3 class="lib-card__title">${esc(pick(item.title))}</h3>
         ${has(item.software) ? `<p class="lib-card__sw">${esc(item.software)}</p>` : ''}
         <p class="lib-card__desc">${esc(pick(item.description))}</p>
-        <div class="lib-card__meta"><span>${meta}</span>${icon('arrow-right', 'card__arrow')}</div>
+        <div class="lib-card__meta"><span>${esc(t('card.updated', { date: fmtDate(item.updated, true) }))}</span>${icon('arrow-right', 'card__arrow')}</div>
       </a></li>`;
   }
 
@@ -1060,7 +1070,6 @@
 
   /* ------------------------------------------------------------------ view behaviour */
   function bindView(id) {
-    if (id === 'home') setupStage();
     if (id === 'publications') {
       renderPubList();
       const q = $('#pub-q');
@@ -1264,6 +1273,49 @@
     }
   }
 
+  /* Book landing page: "continue reading" and the topic filter. */
+  function initBook() {
+    $$('[data-book-continue]').forEach((a) => {
+      const n = parseInt(store.get(`book:${a.dataset.bookContinue}`), 10);
+      if (n > 1) {
+        a.href = `read/#page=${n}`;
+        const label = $('[data-i18n-n]', a);
+        const paint = () => { if (label) label.textContent = t('book.continue', { n }); };
+        paint();
+        a.hidden = false;
+        D.addEventListener('langchange', paint);
+      }
+    });
+    const input = $('[data-book-filter]');
+    if (!input) return;
+    const norm = (x) => x.toLowerCase().replace(/ё/g, 'е');
+    const parts = $$('[data-part]');
+    const loose = $$('.book-start [data-topic]');
+    const chips = $('.book-chips');
+    const empty = $('[data-book-empty]');
+    input.addEventListener('input', () => {
+      const q = norm(input.value.trim());
+      let any = false;
+      loose.forEach((el) => { const ok = !q || norm(el.textContent).includes(q); el.parentElement.hidden = !ok; any = any || ok; });
+      parts.forEach((part) => {
+        const partHit = !q || norm($('.book-part__title', part).textContent).includes(q);
+        let partAny = false;
+        $$('.book-ch', part).forEach((ch) => {
+          const chHit = partHit || norm($('.book-ch__t', ch).textContent).includes(q);
+          let secAny = false;
+          $$('.book-secs li', ch).forEach((li) => { const ok = chHit || norm(li.textContent).includes(q); li.hidden = !ok; secAny = secAny || ok; });
+          const ok = chHit || secAny;
+          ch.hidden = !ok;
+          partAny = partAny || ok;
+        });
+        part.hidden = !(partHit || partAny);
+        any = any || !part.hidden;
+      });
+      if (chips) chips.hidden = !!q;
+      if (empty) empty.hidden = any;
+    });
+  }
+
   /* ------------------------------------------------------------------ analytics (GA4) */
   let gaReady = false;
   function analyticsAllowed(cfg) {
@@ -1320,7 +1372,8 @@
       updateStaticTitle();
       initNav();
       if (BODY.dataset.section) $$(`[data-nav-item="${BODY.dataset.section}"]`).forEach((li) => li.classList.add('is-active'));
-      initReader();
+      if (PAGE === 'book') initBook();
+      else if (PAGE !== 'book-read') initReader();
       initAnalytics();
       trackPage();
     }

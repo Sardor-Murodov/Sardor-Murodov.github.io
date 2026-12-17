@@ -18,7 +18,11 @@
     "uz": "Fukuoka, Yaponiya"
   },
   "email": "sardor.08122003@gmail.com",
-  "photo": null,
+  "photo": {
+    "src": "assets/images/profile.jpg",
+    "width": 720,
+    "height": 955
+  },
   "logo": null,
   "affiliations": [
     {
@@ -271,5 +275,10 @@
       "count": 1,
       "source": "ORCID"
     }
-  ]
+  ],
+  "portrait": {
+    "src": "assets/images/portrait.webp",
+    "width": 820,
+    "height": 1088
+  }
 }

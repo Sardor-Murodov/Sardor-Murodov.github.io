@@ -54,69 +54,68 @@
   ],
   "books": [
     {
-      "slug": "mathematics",
+      "slug": "quantum-mechanics-chemistry",
       "lang": "ru",
-      "math": true,
+      "pdf": "library/quantum-mechanics-chemistry/quantum-mechanics-chemistry.pdf",
+      "code": "library/quantum-mechanics-chemistry/qmbook_code.zip",
+      "updated": "2026-12-17",
       "title": {
-        "en": "Mathematics for chemists",
-        "ru": "Математика для химиков",
-        "uz": "Kimyogarlar uchun matematika"
+        "en": "Quantum mechanics and chemistry",
+        "ru": "Квантовая механика и химия",
+        "uz": "Kvant mexanikasi va kimyo"
+      },
+      "subtitle": {
+        "en": "Mathematics, theory, calculation and spectra",
+        "ru": "Математика, теория, расчёт и спектры",
+        "uz": "Matematika, nazariya, hisob va spektrlar"
       },
       "description": {
-        "en": "The mathematics behind spectroscopy, crystallography and quantum chemistry, with chemical examples and short Python checks.",
-        "ru": "Математика, на которой держатся спектроскопия, кристаллография и квантовая химия, — с химическими примерами и короткими проверками на Python.",
-        "uz": "Spektroskopiya, kristallografiya va kvant kimyosi asosidagi matematika — kimyoviy misollar va Python da qisqa tekshiruvlar bilan."
+        "en": "From fractions to the electronic structure of molecules: the language of waves, linear algebra, exactly solvable models, spin, approximation methods, many-body physics, quantum chemistry, spectroscopy and numerical methods. Twelve parts with practicals, problems with answers and Python code.",
+        "ru": "От дробей до электронной структуры молекул: язык волн, линейная алгебра, точно решаемые модели, спин, методы приближений, многочастичная физика, квантовая химия, спектроскопия и численные методы. Двенадцать разделов, практикумы, задачи с ответами и код на Python.",
+        "uz": "Kasrlardan molekulalarning elektron tuzilishigacha: to‘lqinlar tili, chiziqli algebra, aniq yechiladigan modellar, spin, yaqinlashish usullari, ko‘p zarrali fizika, kvant kimyosi, spektroskopiya va sonli usullar. O‘n ikki bo‘lim, amaliy mashg‘ulotlar, javobli masalalar va Python kodi."
+      }
+    },
+    {
+      "slug": "mathematics",
+      "lang": "ru",
+      "pdf": "library/mathematics/mathematics.pdf",
+      "updated": "2026-12-17",
+      "title": {
+        "en": "Mathematics",
+        "ru": "Математика",
+        "uz": "Matematika"
       },
-      "chapters": [
-        {"slug": "linear-algebra", "status": "published", "source": "content/books/mathematics/linear-algebra.html", "updated": "2026-12-15", "title": "Векторы, матрицы и собственные значения"},
-        {"slug": "kinetics-equations", "status": "planned", "title": "Дифференциальные уравнения химической кинетики"},
-        {"slug": "group-theory", "status": "planned", "title": "Теория групп и симметрия молекул"},
-        {"slug": "fourier", "status": "planned", "title": "Комплексные числа и преобразование Фурье"},
-        {"slug": "statistics", "status": "planned", "title": "Статистика и обработка экспериментальных данных"}
-      ]
+      "subtitle": {
+        "en": "Theory, formulas and worked examples",
+        "ru": "Теория, формулы и разобранные примеры",
+        "uz": "Nazariya, formulalar va yechilgan misollar"
+      },
+      "description": {
+        "en": "Arithmetic and algebra, functions, trigonometry, derivative and integral, plane and solid geometry, sets, combinatorics and complex numbers, with worked examples.",
+        "ru": "Арифметика и алгебра, функции, тригонометрия, производная и интеграл, планиметрия, стереометрия, множества, комбинаторика и комплексные числа — с разобранными примерами.",
+        "uz": "Arifmetika va algebra, funksiyalar, trigonometriya, hosila va integral, planimetriya, stereometriya, to‘plamlar, kombinatorika va kompleks sonlar — yechilgan misollar bilan."
+      }
     },
     {
       "slug": "physics",
       "lang": "ru",
-      "math": true,
+      "pdf": "library/physics/physics.pdf",
+      "updated": "2026-12-17",
       "title": {
-        "en": "Physics for chemists",
-        "ru": "Физика для химиков",
-        "uz": "Kimyogarlar uchun fizika"
+        "en": "Physics",
+        "ru": "Физика",
+        "uz": "Fizika"
+      },
+      "subtitle": {
+        "en": "A complete course: theory, derivations and worked problems",
+        "ru": "Полный курс: теория, выводы формул и разобранные задачи",
+        "uz": "To‘liq kurs: nazariya, formulalar keltirib chiqarilishi va yechilgan masalalar"
       },
       "description": {
-        "en": "Physical principles behind the methods used in structural chemistry: diffraction, vibrations, light and matter.",
-        "ru": "Физические основы методов структурной химии: дифракция, колебания, взаимодействие света и вещества.",
-        "uz": "Struktur kimyo usullarining fizik asoslari: difraksiya, tebranishlar, yorug‘lik va moddaning o‘zaro ta’siri."
-      },
-      "chapters": [
-        {"slug": "x-ray-diffraction", "status": "published", "source": "content/books/physics/x-ray-diffraction.html", "updated": "2026-12-15", "title": "Дифракция рентгеновских лучей на кристаллах"},
-        {"slug": "molecular-vibrations", "status": "planned", "title": "Колебания молекул: ИК- и рамановская спектроскопия"},
-        {"slug": "light-and-matter", "status": "planned", "title": "Свет и вещество: поглощение и флуоресценция"},
-        {"slug": "thermodynamics", "status": "planned", "title": "Термодинамика и статистическая физика"}
-      ]
-    },
-    {
-      "slug": "quantum-chemistry",
-      "lang": "ru",
-      "math": true,
-      "title": {
-        "en": "Quantum chemistry",
-        "ru": "Квантовая химия",
-        "uz": "Kvant kimyosi"
-      },
-      "description": {
-        "en": "From the Schrödinger equation to practical DFT: what each approximation means and how it shows up in a Gaussian input file.",
-        "ru": "От уравнения Шрёдингера к практическому DFT: что означает каждое приближение и как оно выглядит во входном файле Gaussian.",
-        "uz": "Shryodinger tenglamasidan amaliy DFT gacha: har bir yaqinlashish nimani anglatadi va u Gaussian kirish faylida qanday ko‘rinadi."
-      },
-      "chapters": [
-        {"slug": "schrodinger-to-dft", "status": "published", "source": "content/books/quantum-chemistry/schrodinger-to-dft.html", "updated": "2026-12-15", "title": "От уравнения Шрёдингера к DFT"},
-        {"slug": "basis-sets", "status": "planned", "title": "Базисные наборы и псевдопотенциалы подробно"},
-        {"slug": "open-shell", "status": "planned", "title": "Открытые оболочки: комплексы Cu(II), Co(II) и Ni(II)"},
-        {"slug": "excited-states", "status": "planned", "title": "Возбуждённые состояния и TD-DFT"},
-        {"slug": "solvation", "status": "planned", "title": "Растворители и модели среды"}
-      ]
+        "en": "Mechanics, molecular physics and thermodynamics, electrodynamics, oscillations and waves, optics, relativity, atomic and nuclear physics and an introduction to quantum mechanics.",
+        "ru": "Механика, молекулярная физика и термодинамика, электродинамика, колебания и волны, оптика, теория относительности, атом и ядро, введение в квантовую механику.",
+        "uz": "Mexanika, molekulyar fizika va termodinamika, elektrodinamika, tebranishlar va to‘lqinlar, optika, nisbiylik nazariyasi, atom va yadro, kvant mexanikasiga kirish."
+      }
     }
   ]
 }
